@@ -42,6 +42,12 @@
                         <i class="nav-icon fas fa-address-book"></i><p>Contact</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('admin.meta_data.index') }}" class="nav-link {{ request()->routeIs('admin.meta_data.*') ? 'active' : '' }}">
+                    <i class="nav-icon fas fa-code"></i>
+                        <p>Meta Data</p>
+                    </a>
+                </li>
             </ul>
         </nav>
     </div>

@@ -9,8 +9,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rules\File;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -25,56 +25,31 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function createOrEdit(?Service $service = null): View
     {
-        return view('admin.services.form', ['title' => 'Add Service', 'service' => new Service]);
+        $service ??= new Service;
+
+        return view('admin.services.form', [
+            'title' => $service->exists ? 'Edit Service' : 'Add Service',
+            'service' => $service,
+        ]);
     }
 
-    public function createOrEdit($id = null): View
+    public function show(Service $service): View
     {
-        return $id ? $this->edit(Service::findOrFail($id)) : $this->create();
+        return view('admin.services.show', [
+            'title' => 'View Service',
+            'service' => $service,
+        ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function storeOrUpdate(Request $request, ?Service $service = null): RedirectResponse
     {
-        $service = new Service;
-        $validated = $this->validated($request, true);
+        $service ??= new Service;
+        $isNew = ! $service->exists;
+        $validated = $this->validated($request, $isNew);
         $validated['featured'] = $request->boolean('featured');
-        $validated['slug'] = $this->uniqueSlug($validated['name']);
-        $validated['image'] = $this->storeImage($request->file('image'), 'services');
-        $service->fill($validated)->save();
-
-        return redirect()->route('admin.services.index')->with('success', 'Service created successfully.');
-    }
-
-    public function storeOrUpdate(Request $request, $id = null): RedirectResponse
-    {
-        $service = $request->route('service')
-            ?? $request->route('id')
-            ?? $id
-            ?? $request->input('id');
-
-        if ($service instanceof Service) {
-            return $this->update($request, $service);
-        }
-
-        if ($service) {
-            return $this->update($request, Service::findOrFail($service));
-        }
-
-        return $this->store($request);
-    }
-
-    public function edit(Service $service): View
-    {
-        return view('admin.services.form', ['title' => 'Edit Service', 'service' => $service]);
-    }
-
-    public function update(Request $request, Service $service): RedirectResponse
-    {
-        $validated = $this->validated($request);
-        $validated['featured'] = $request->boolean('featured');
-        $validated['slug'] = $this->uniqueSlug($validated['name'], $service);
+        $validated['slug'] = $this->uniqueSlug($validated['name'], $isNew ? null : $service);
         $oldImage = $service->image;
 
         if ($request->hasFile('image')) {
@@ -83,13 +58,16 @@ class ServiceController extends Controller
             unset($validated['image']);
         }
 
-        $service->update($validated);
+        $service->fill($validated)->save();
 
         if ($request->hasFile('image')) {
             $this->deleteImage($oldImage, 'services');
         }
 
-        return redirect()->route('admin.services.index')->with('success', 'Service updated successfully.');
+        return redirect()->route('admin.services.index')->with(
+            'success',
+            $isNew ? 'Service created successfully.' : 'Service updated successfully.',
+        );
     }
 
     public function destroy(Service $service): RedirectResponse

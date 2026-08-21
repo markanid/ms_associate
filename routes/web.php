@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\MetaDataController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\UserPageController;
@@ -35,31 +36,50 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/change-password', [LoginController::class, 'changePassword'])->name('password.update');
         Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-        Route::get('/banners', [BannerController::class, 'index'])->name('banners.index');
-        Route::get('/banners/create', [BannerController::class, 'createOrEdit'])->name('banners.create');
-        Route::post('/banners', [BannerController::class, 'storeOrUpdate'])->name('banners.store');
-        Route::get('/banners/{banner}/edit', [BannerController::class, 'createOrEdit'])->name('banners.edit');
-        Route::match(['put', 'patch'], '/banners/{banner}', [BannerController::class, 'storeOrUpdate'])->name('banners.update');
-        Route::delete('/banners/{banner}', [BannerController::class, 'destroy'])->name('banners.destroy');
+        $resources = [
+            'banners' => [
+                'controller' => BannerController::class,
+                'parameter' => 'banner',
+                'show' => true,
+            ],
+            'services' => [
+                'controller' => ServiceController::class,
+                'parameter' => 'service',
+                'show' => true,
+            ],
+            'team' => [
+                'controller' => TeamController::class,
+                'parameter' => 'team',
+                'show' => false,
+            ],
+        ];
 
-        Route::get('/about', [AboutController::class, 'createOrEdit'])->name('about.edit');
-        Route::put('/about', [AboutController::class, 'storeOrUpdate'])->name('about.update');
+        foreach ($resources as $resource => $definition) {
+            $controller = $definition['controller'];
+            $parameter = $definition['parameter'];
 
-        Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
-        Route::get('/services/create', [ServiceController::class, 'createOrEdit'])->name('services.create');
-        Route::post('/services', [ServiceController::class, 'storeOrUpdate'])->name('services.store');
-        Route::get('/services/{service}/edit', [ServiceController::class, 'createOrEdit'])->name('services.edit');
-        Route::match(['put', 'patch'], '/services/{service}', [ServiceController::class, 'storeOrUpdate'])->name('services.update');
-        Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
+            Route::get("/$resource", [$controller, 'index'])->name("$resource.index");
+            Route::get("/$resource/create", [$controller, 'createOrEdit'])->name("$resource.create");
+            Route::post("/$resource", [$controller, 'storeOrUpdate'])->name("$resource.store");
 
-        Route::get('/team', [TeamController::class, 'index'])->name('team.index');
-        Route::get('/team/create', [TeamController::class, 'createOrEdit'])->name('team.create');
-        Route::post('/team', [TeamController::class, 'storeOrUpdate'])->name('team.store');
-        Route::get('/team/{team}/edit', [TeamController::class, 'createOrEdit'])->name('team.edit');
-        Route::match(['put', 'patch'], '/team/{team}', [TeamController::class, 'storeOrUpdate'])->name('team.update');
-        Route::delete('/team/{team}', [TeamController::class, 'destroy'])->name('team.destroy');
+            if ($definition['show']) {
+                Route::get("/$resource/{{$parameter}}", [$controller, 'show'])->name("$resource.show");
+            }
 
-        Route::get('/contact', [ContactController::class, 'createOrEdit'])->name('contact.edit');
-        Route::put('/contact', [ContactController::class, 'storeOrUpdate'])->name('contact.update');
+            Route::get("/$resource/{{$parameter}}/edit", [$controller, 'createOrEdit'])->name("$resource.edit");
+            Route::match(['put', 'patch'], "/$resource/{{$parameter}}", [$controller, 'storeOrUpdate'])->name("$resource.update");
+            Route::delete("/$resource/{{$parameter}}", [$controller, 'destroy'])->name("$resource.destroy");
+        }
+
+        $singletons = [
+            'about' => [AboutController::class, 'about.edit', 'about.update'],
+            'contact' => [ContactController::class, 'contact.edit', 'contact.update'],
+            'meta-data' => [MetaDataController::class, 'meta_data.index', 'meta_data.update'],
+        ];
+
+        foreach ($singletons as $resource => [$controller, $editRoute, $updateRoute]) {
+            Route::get("/$resource", [$controller, 'createOrEdit'])->name($editRoute);
+            Route::put("/$resource", [$controller, 'storeOrUpdate'])->name($updateRoute);
+        }
     });
 });

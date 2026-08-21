@@ -19,37 +19,37 @@ class UserPageController extends Controller
     public function home(): View
     {
         return view('users.home', [
-            'banners' => Slider::oldest()->get(),
-            'featuredServices' => Service::where('featured', true)->oldest()->take(6)->get(),
-            'about' => About::oldest()->first(),
+            'banners' => Slider::query()->oldest('created_at')->get(),
+            'featuredServices' => Service::query()->where('featured', true)->oldest('created_at')->take(6)->get(),
+            'about' => About::query()->oldest('created_at')->first(),
         ]);
     }
 
     public function about(): View
     {
         return view('users.about', [
-            'about' => About::oldest()->first(),
-            'teams' => Team::oldest()->get(),
+            'about' => About::query()->oldest('created_at')->first(),
+            'teams' => Team::query()->oldest('created_at')->get(),
         ]);
     }
 
     public function contact(): View
     {
-        return view('users.contact', ['contact' => Contact::oldest()->first()]);
+        return view('users.contact', ['contact' => Contact::query()->oldest('created_at')->first()]);
     }
 
     public function service(): View
     {
-        return view('users.services', ['services' => Service::oldest()->get()]);
+        return view('users.services', ['services' => Service::query()->oldest('created_at')->get()]);
     }
 
     public function servicedetails(string $slug): View
     {
-        $service = Service::where('slug', $slug)->firstOrFail();
-        $previous = Service::where('id', '<', $service->id)->latest('id')->first()
-            ?? Service::latest('id')->first();
-        $next = Service::where('id', '>', $service->id)->oldest('id')->first()
-            ?? Service::oldest('id')->first();
+        $service = Service::query()->where('slug', $slug)->firstOrFail();
+        $previous = Service::query()->where('id', '<', $service->id)->latest('created_at')->first()
+            ?? Service::query()->latest('created_at')->first();
+        $next = Service::query()->where('id', '>', $service->id)->oldest('created_at')->first()
+            ?? Service::query()->oldest('created_at')->first();
 
         return view('users.service-details', compact('service', 'previous', 'next'));
     }
@@ -64,7 +64,7 @@ class UserPageController extends Controller
         ]);
 
         try {
-            $contact = Contact::oldest()->first();
+            $contact = Contact::query()->oldest('created_at')->first();
             $recipient = $contact?->emails[0] ?? config('mail.from.address');
             Mail::to($recipient)->send(new ContactFormMail($validated));
 

@@ -30,16 +30,16 @@
                             </div>
                             <h4>Social Media</h4>
                             <div class="d-flex flex-row align-items-center flex-gap-1">
-                                <a href="#" class="social-icon-contact">
+                                <a href="{{ !empty($contact->instagram) ? $contact->instagram : 'N/A' }}" class="social-icon-contact">
                                     <i class="fa-brands fa-instagram"></i>
                                 </a>
-                                <a href="#" class="social-icon-contact">
+                                <a href="{{ !empty($contact->facebook) ? $contact->facebook : 'N/A' }}" class="social-icon-contact">
                                     <i class="fa-brands fa-facebook"></i>
                                 </a>
-                                <a href="#" class="social-icon-contact">
+                                <a href="{{ !empty($contact->twitter) ? $contact->twitter : 'N/A' }}" class="social-icon-contact">
                                     <i class="fa-brands fa-twitter"></i>
                                 </a>
-                                <a href="#" class="social-icon-contact">
+                                <a href="{{ !empty($contact->youtube) ? $contact->youtube : 'N/A' }}" class="social-icon-contact">
                                     <i class="fa-brands fa-youtube"></i>
                                 </a>
                             </div>
@@ -90,7 +90,7 @@
                                     <i class="fa-solid fa-location-dot contact-info-icon"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         <h5>Phone</h5>
-                                        <h6>+1 (800) 456-7890</h6>
+                                        <h6>{{ !empty($contact->phones) ? implode(', ', $contact->phones) : 'N/A' }}</h6>
                                     </div>
                                 </div>
     
@@ -98,7 +98,7 @@
                                     <i class="fa-solid fa-envelope contact-info-icon"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         <h5>Email</h5>
-                                        <h6>info@yourfirm.com</h6>
+                                        <h6>{{ !empty($contact->emails) ? $contact->emails[0] : 'N/A' }}</h6>
                                     </div>
                                 </div>
     
@@ -114,7 +114,7 @@
                                     <i class="fa-solid fa-home contact-info-icon"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         <h5>Head Office</h5>
-                                        <h6>123 Business Avenue, Financial District, New York, NY (Adjustable placeholder for localization)</h6>
+                                        <h6>{{ !empty($contact->address) ? $contact->address : 'N/A' }}</h6>
                                     </div>
                                 </div>
                             </div>

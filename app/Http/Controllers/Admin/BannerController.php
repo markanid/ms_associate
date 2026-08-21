@@ -32,6 +32,14 @@ class BannerController extends Controller
         ]);
     }
 
+    public function show(Slider $banner): View
+    {
+        return view('admin.banners.show', [
+            'title' => 'View Banner',
+            'banner' => $banner,
+        ]);
+    }
+
     public function storeOrUpdate(Request $request, ?Slider $banner = null): RedirectResponse
     {
         $banner ??= new Slider;

@@ -8,14 +8,13 @@
     </div>
     <div class="card-body table-responsive p-0">
         <table class="table table-hover mb-0">
-            <thead><tr><th style="width:90px">Image</th><th>Name</th><th>Featured</th><th>Description</th><th class="text-right" style="width:150px">Actions</th></tr></thead>
+            <thead><tr><th style="width:90px">Image</th><th>Name</th><th>Featured</th><th class="text-right" style="width:150px">Actions</th></tr></thead>
             <tbody>
             @forelse($services as $service)
                 <tr>
                     <td><img src="{{ asset('storage/services/'.$service->image) }}" alt="{{ $service->image_alt_tag }}" class="img-thumbnail" style="width:72px;height:48px;object-fit:cover"></td>
-                    <td>{{ $service->name }}</td>
+                    <td><a href="{{ route('admin.services.show', $service) }}">{{ $service->name }}</a></td>
                     <td>{!! $service->featured ? '<span class="badge badge-success">Yes</span>' : '<span class="badge badge-secondary">No</span>' !!}</td>
-                    <td>{{ \Illuminate\Support\Str::limit(strip_tags($service->description), 80) }}</td>
                     <td class="text-right">
                         <a href="{{ route('admin.services.edit', $service) }}" class="btn btn-info btn-sm" aria-label="Edit {{ $service->name }}"><i class="fas fa-edit"></i></a>
                         <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this service?')">
@@ -25,7 +24,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="text-center text-muted py-4">No services yet.</td></tr>
+                <tr><td colspan="4" class="text-center text-muted py-4">No services yet.</td></tr>
             @endforelse
             </tbody>
         </table>

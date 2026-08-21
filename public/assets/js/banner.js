@@ -1,85 +1,31 @@
 function initBannerSlideshow() {
-    var slides = $('#banner-slideshow').data('slides') || [];
-
-    if (!Array.isArray(slides) || slides.length === 0) {
-        slides = ['./assets/images/dummy-img-1920x900.jpg'];
-    }
-
+    var $root = $('#banner-slideshow');
+    var $slides = $root.find('[data-banner-slide]');
+    var $copies = $root.find('[data-banner-copy]');
     var currentSlide = 0;
-    var isTransitioning = false;
-    var $container = $('.slideshow-container');
-    var $slideElements = [];
 
-    function createSlides() {
-        $.each(slides, function(index, imageSrc) {
-            var $slideDiv = $('<div></div>').addClass('slide').css('background-image', 'url(' + imageSrc + ')');
-            if (index === 0) {
-                $slideDiv.addClass('active');
-            } else {
-                $slideDiv.addClass('preparing');
-            }
-            $container.append($slideDiv);
-            $slideElements.push($slideDiv);
-
-            $slideDiv.on('transitionend webkitTransitionEnd oTransitionEnd', function(e) {
-                onTransitionEnd(e, $slideDiv);
-            });
-        });
+    if ($root.length === 0 || $slides.length === 0 || $root.data('banner-initialized')) {
+        return;
     }
 
-    function onTransitionEnd(event, $currentDiv) {
-        if ($currentDiv.hasClass('active') && !isTransitioning) {
-            nextSlide();
-        }
+    $root.data('banner-initialized', true);
+
+    function activateSlide(index) {
+        $slides.removeClass('active').addClass('preparing');
+        $copies.removeClass('active');
+
+        $slides.eq(index).removeClass('preparing').addClass('active');
+        $copies.eq(index).addClass('active');
+        currentSlide = index;
     }
 
-    function nextSlide() {
-        if (isTransitioning) return;
-        isTransitioning = true;
+    activateSlide(0);
 
-        var $curr = $slideElements[currentSlide];
-        var nextIndex = (currentSlide + 1) % slides.length;
-        var $next = $slideElements[nextIndex];
-
-        $next.removeClass('preparing fade-out').addClass('active').css('z-index', 3);
-        $curr.css('z-index', 2);
-
-        setTimeout(function() {
-            $curr.css({
-                'opacity': '0',
-                'transform': 'scale(1.1)'
-            });
-        }, 1000);
-
-        setTimeout(function() {
-            $curr.removeClass('active').addClass('preparing').css({
-                'opacity': '',
-                'transform': ''
-            });
-            currentSlide = nextIndex;
-            isTransitioning = false;
-        }, 1800);
-    }
-
-    function startSlideshow() {
-        if (slides.length < 2) return;
-        setInterval(function() {
-            if (!isTransitioning) {
-                nextSlide();
-            }
+    if ($slides.length > 1) {
+        window.setInterval(function() {
+            activateSlide((currentSlide + 1) % $slides.length);
         }, 6000);
     }
-
-    function preloadImages(imageArray) {
-        $.each(imageArray, function(i, src) {
-            var img = new Image();
-            img.src = src;
-        });
-    }
-
-    createSlides();
-    startSlideshow();
-    preloadImages(slides);
 }
 
 $(document).ready(function() {

@@ -21,23 +21,22 @@
                 <div class="about-mission__inner-container">
                     <div class="about-mission__image-wrapper">
                         <div class="image-container about-mission__image offset-down">
-                            <img src="{{ asset('assets/images/dummy-img-600x800.jpg') }}" alt="About Mission Image">
+                            <img src="{{ asset('storage/abouts/' . $about->image) }}" alt="About Mission Image">
                         </div>
                         <div class="image-container about-mission__image">
-                            <img src="{{ asset('assets/images/dummy-img-600x800.jpg') }}" alt="About Mission Image">
+                            <img src="{{ asset('storage/abouts/' . $about->image) }}" alt="About Mission Image">
                         </div>
                     </div>
                     <div class="about-mission__main-content">
                         <span class="sub-heading">What Drives Us</span>
-                        <h2>We Believe that Every Successful Business</h2>
-                        <p>Our mission is to simplify complex financial processes and empower our clients with insights that fuel growth.</p>
+                        <p>{{ $about->our_journey }}</p>
                         <div class="card card__about-mission">
                             <h4>Mission Statement</h4>
-                            <p class="primary-accent m-0">“To deliver accurate, timely, and trusted financial solutions that help our clients achieve long-term stability and success.”</p>
+                            <p class="primary-accent m-0">“{{ $about->mission }}”</p>
                         </div>
                         <div class="card card__about-mission vision-card">
                             <h4 class="accent-color">Vision Statement</h4>
-                            <p class="primary-accent m-0">“To become the most trusted accounting and tax partner recognized for integrity, innovation, and measurable results.”</p>
+                            <p class="primary-accent m-0">“{{ $about->vision }}”</p>
                         </div>
                     </div>
                 </div>
@@ -104,10 +103,6 @@
                 </div>
             </div>
         </section>
-
-        
-
-       
 
         <!-- Team Section -->
         <section class="section">

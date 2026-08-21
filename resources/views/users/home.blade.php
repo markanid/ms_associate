@@ -4,17 +4,57 @@
     <main>
         <!-- Banner Home Section -->
         <section class="section banner-home" id="banner-slideshow">
-            <div class="slideshow-container"></div>
+            <div class="slideshow-container" aria-hidden="true">
+                @forelse($banners as $banner)
+                    <div
+                        class="slide {{ $loop->first ? 'active' : 'preparing' }}"
+                        data-banner-slide="{{ $loop->index }}"
+                        style="background-image: url('{{ $banner->slider ? asset('storage/banners/'.$banner->slider) : asset('assets/images/dummy-img-1920x900.jpg') }}')"
+                    ></div>
+                @empty
+                    <div
+                        class="slide active"
+                        data-banner-slide="0"
+                        style="background-image: url('{{ asset('assets/images/dummy-img-1920x900.jpg') }}')"
+                    ></div>
+                @endforelse
+            </div>
             <div class="hero-container">
                 <div class="banner-home-container">
-                    <div class="row row-cols-md-2 row-cols-md-2 row-cols-1 grid-gap-1">
-                        <div class="col">
-                            <div class="banner-home__title-content animation-box anim-normal anim-delay-sm" data-animation="fade-left">
-                                <span class="sub-heading banner-home__sub-heading">Welcome to</span>
-                                <h1 class="banner-home__title">MS Associate</h1>
+                    <div class="banner-home__copy-stage">
+                        @forelse($banners as $banner)
+                            <div class="banner-home__copy {{ $loop->first ? 'active' : '' }}" data-banner-copy="{{ $loop->index }}">
+                                <div class="row row-cols-md-2 row-cols-1 grid-gap-1">
+                                    <div class="col">
+                                        <div class="banner-home__title-content">
+                                            <span class="sub-heading banner-home__sub-heading">Welcome to</span>
+                                            <h1 class="banner-home__title">{{ $banner->header }}</h1>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex align-items-end">
+                                        <div class="banner-home__description-content">
+                                            <p class="banner-home__description">{{ $banner->description }}</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        
+                        @empty
+                            <div class="banner-home__copy active" data-banner-copy="0">
+                                <div class="row row-cols-md-2 row-cols-1 grid-gap-1">
+                                    <div class="col">
+                                        <div class="banner-home__title-content">
+                                            <span class="sub-heading banner-home__sub-heading">Welcome to</span>
+                                            <h1 class="banner-home__title">MS Associates</h1>
+                                        </div>
+                                    </div>
+                                    <div class="col d-flex align-items-end">
+                                        <div class="banner-home__description-content">
+                                            <p class="banner-home__description">Professional accounting, tax, compliance, and business support services.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforelse
                     </div>
 
                     <div class="banner-home__experience-container">
@@ -60,11 +100,8 @@
                 <div class="service-section-container">
                     <div class="service-section__heading-container">
                         <div class="service-section__description-container animation-box anim-normal anim-delay-sm" data-animation="fade-left">
-                            <p class="service-section__description">M.S. Associates is a professional outsourcing and business support firm helping tax consultants,
-accounting professionals, insurance advisors, and loan consultants expand their service
-offerings without increasing operational burden. We act as your extended backend team,
-delivering specialized services that complement your existing practice.
- <a href="./service.html" class="service-link-wrapper">View More</a></p>
+                            <p class="service-section__description">{{ $about?->welcome ?: 'Reliable accounting, tax, compliance, and business support services tailored to your needs.' }}
+ <a href="{{ route('users.aboutus') }}" class="service-link-wrapper">View More</a></p>
                         </div>
                         <div class="service-section__heading  animation-box anim-normal anim-delay-sm" data-animation="fade-right">
                             <span class="sub-heading">About MS Associate</span>
@@ -145,8 +182,8 @@ project reports and consulting.
 
                         <div class="title-description animation-box anim-normal anim-delay-sm" data-animation="fade-right">
                             <h2>Building Trust Through Accurate Accounting & Tax Solutions</h2>
-                            <p class="secondary-accent">With years of professional experience, we provide reliable accounting and tax services tailored to help businesses stay compliant and financially strong. Our dedicated team of certified accountants offers clear strategies, transparent reporting, and expert guidance so you can focus on growing your business with confidence.</p>
-                            <a href="./about.html" class="btn btn-accent">
+                            <p class="secondary-accent">{{ $about?->glimbse ?: 'We help businesses stay compliant, financially informed, and ready for sustainable growth.' }}</p>
+                            <a href="{{ route('users.aboutus') }}" class="btn btn-accent">
                                 <span class="btn-title">More About Us</span>
                                 <i class="fa-solid fa-arrow-right btn-icon"></i>
                             </a>

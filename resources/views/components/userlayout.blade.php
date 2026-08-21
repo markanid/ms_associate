@@ -1,11 +1,75 @@
+@props(['seoService' => null])
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MS Associates</title>
-    <link rel="stylesheet" href="./assets/css/main.css">
-    <link rel="stylesheet" href="./assets/css/responsive.css">
+    @php
+        $metadata = $siteMeta ?? null;
+        $defaultTitle = 'MS Associates';
+        $defaultDescription = 'Professional accounting, tax, compliance, and business support services.';
+        $defaultKeywords = 'accounting, tax, compliance, business support';
+        $brand = $metadata?->title
+            ? (string) \Illuminate\Support\Str::of($metadata->title)->before('|')->trim()
+            : $defaultTitle;
+        $brand = $brand ?: $defaultTitle;
+
+        $globalTitle = $metadata?->title ?: $defaultTitle;
+        $globalDescription = $metadata?->desciption ?: $defaultDescription;
+        $globalKeywords = $metadata?->keyword ?: $defaultKeywords;
+        $globalImage = $metadata?->og_image
+            ? asset('storage/meta_datas/'.$metadata->og_image)
+            : asset('assets/images/logo.png');
+
+        $routeName = request()->route()?->getName();
+        $pageTitle = match ($routeName) {
+            'users.home' => $brand.' | Home',
+            'users.aboutus' => $brand.' | About Us',
+            'users.services' => $brand.' | Services',
+            'users.contactus' => $brand.' | Contact Us',
+            default => $globalTitle,
+        };
+        $pageDescription = $globalDescription;
+        $pageKeywords = $globalKeywords;
+        $pageImage = $globalImage;
+        $pageImageAlt = $brand.' social sharing image';
+
+        if ($routeName === 'users.servicedetails' && $seoService) {
+            $serviceTitle = trim((string) $seoService->name);
+            $serviceDescription = trim((string) preg_replace(
+                '/\s+/',
+                ' ',
+                html_entity_decode(strip_tags((string) $seoService->description), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            ));
+
+            $pageTitle = $serviceTitle ? $brand.' | '.$serviceTitle : $globalTitle;
+            $pageDescription = $serviceDescription ?: $globalDescription;
+            $pageKeywords = $seoService->keyword ?: $globalKeywords;
+            $pageImage = $seoService->image
+                ? asset('storage/services/'.$seoService->image)
+                : $globalImage;
+            $pageImageAlt = $seoService->image_alt_tag ?: ($serviceTitle ?: $pageImageAlt);
+        }
+
+        $pageDescription = \Illuminate\Support\Str::limit($pageDescription, 160);
+    @endphp
+
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="keywords" content="{{ $pageKeywords }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:image" content="{{ $pageImage }}">
+    <meta property="og:image:alt" content="{{ $pageImageAlt }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.webp') }}">
@@ -36,13 +100,14 @@
                                     <a class="nav-link" href="{{ route('users.aboutus') }}">About Us</a>
                                 </li>
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                    <a class="nav-link dropdown-toggle" href="{{ route('users.services') }}" role="button" data-bs-toggle="dropdown"
                                         aria-expanded="false">
                                         Services <i class="fa-solid fa-chevron-down"></i>
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="{{ route('users.services') }}">Our Service</a></li>
-                                        <li><a class="dropdown-item" href="{{ route('users.servicedetails', ['slug' => 'service-slug']) }}">Service Detail</a></li>
+                                        @foreach ($navigationServices as $service)
+                                            <li><a class="dropdown-item" href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}">{{ $service->name }}</a></li>
+                                        @endforeach
                                         
                                     </ul>
                                 </li>
@@ -65,7 +130,9 @@
                         <i class="fa-solid fa-phone-square navbar-cta-icon"></i>
                         <div class="d-flex flex-column">
                             <h6 class="secondary-accent">Phone Number</h6>
-                            <p class="secondary-accent m-0">+232 4594 3030</p>
+                            <p class="secondary-accent m-0">
+                                {{ !empty($sharedContact->phones) ? implode(', ', $sharedContact->phones) : 'N/A' }}
+                            </p>
                         </div>
                     </div>
                 
@@ -91,9 +158,10 @@
                         <button class="sidebar-dropdown-btn"><i class="fa-solid fa-angle-down"></i></button>
                     </div>
                     <ul class="sidebar-dropdown-menu">
-                        <li><a href="{{ route('users.services') }}">Our Service</a></li>
-                        <li><a href="{{ route('users.servicedetails', ['slug' => 'service-slug']) }}">Service Details</a></li>
-                        <li><a href="#">Pricing</a></li>
+                        <li><a href="{{ route('users.services') }}">All Services</a></li>
+                        @foreach ($navigationServices as $navigationService)
+                            <li><a href="{{ route('users.servicedetails', ['slug' => $navigationService->slug]) }}">{{ $navigationService->name }}</a></li>
+                        @endforeach
                     </ul>
                 </li>
                 <li><a href="#">Case Studies</a></li>
@@ -159,8 +227,7 @@
                                 <li><a href="{{ route('users.home') }}">Home</a></li>
                                 <li><a href="{{ route('users.aboutus') }}">About</a></li>
                                 <li><a href="{{ route('users.services') }}">Service</a></li>
-                                
-                                <li><a href="">Contact</a></li>
+                                <li><a href="{{ route('users.contactus') }}">Contact</a></li>
                                 <li><a href="#">Privacy & Policy</a></li>
                             </ul>
                         </div>
@@ -172,7 +239,9 @@
                                     <i class="fa-solid fa-phone secondary-accent"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         
-                                        <a href="tel:+23245943030" class="secondary-accent">+232 4594 3030</a>
+                                        <a href="tel:+23245943030" class="secondary-accent">
+                                            {{ !empty($sharedContact->phones) ? implode(', ', $sharedContact->phones) : 'N/A' }}
+                                        </a>
                                     </div>
                                 </div>
 
@@ -180,7 +249,9 @@
                                     <i class="fa-solid fa-envelope secondary-accent"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         
-                                        <a href="mailto:info@yourfirm.com" class="secondary-accent">info@yourfirm.com</a>
+                                        <a href="mailto:info@yourfirm.com" class="secondary-accent">
+                                            {{ $sharedContact->emails[0] ?? 'N/A' }}
+                                        </a>
                                     </div>
                                 </div>
 
@@ -188,7 +259,9 @@
                                     <i class="fa-solid fa-location-dot secondary-accent"></i>
                                     <div class="d-flex flex-column flex-gap-1">
                                         
-                                        <p class="secondary-accent m-0">123 Business Avenue, Financial District, New York, NY</p>
+                                        <p class="secondary-accent m-0">
+                                            {{ $sharedContact->address ?? 'N/A' }}
+                                        </p>
                                     </div>
                                 </div>
                             </div>

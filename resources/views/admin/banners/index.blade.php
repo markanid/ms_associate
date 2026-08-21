@@ -13,7 +13,7 @@
             @forelse($banners as $banner)
                 <tr>
                     <td><img src="{{ asset('storage/banners/'.$banner->slider) }}" alt="" class="img-thumbnail" style="width:72px;height:48px;object-fit:cover"></td>
-                    <td>{{ $banner->header }}</td>
+                    <td><a href="{{ route('admin.banners.show', $banner) }}">{{ $banner->header }}</a></td>
                     <td>{{ \Illuminate\Support\Str::limit($banner->description, 90) }}</td>
                     <td class="text-right">
                         <a href="{{ route('admin.banners.edit', $banner) }}" class="btn btn-info btn-sm" aria-label="Edit {{ $banner->header }}"><i class="fas fa-edit"></i></a>
