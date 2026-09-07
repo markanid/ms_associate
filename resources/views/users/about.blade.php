@@ -21,10 +21,10 @@
                 <div class="about-mission__inner-container">
                     <div class="about-mission__image-wrapper">
                         <div class="image-container about-mission__image offset-down">
-                            <img src="{{ asset('storage/abouts/' . $about->image) }}" alt="About Mission Image">
+                            <img src="{{ $about?->image ? asset('storage/abouts/' . $about->image) : asset('assets/images/dummy-img-600x800.jpg') }}" alt="About Mission Image">
                         </div>
                         <div class="image-container about-mission__image">
-                            <img src="{{ asset('storage/abouts/' . $about->image) }}" alt="About Mission Image">
+                            <img src="{{ $about?->image_2 ? asset('storage/abouts/' . $about->image_2) : asset('assets/images/dummy-img-600x800.jpg') }}" alt="About Mission Image">
                         </div>
                     </div>
                     <div class="about-mission__main-content">
@@ -52,19 +52,9 @@
                         <h2>Our Achievement Speak for Themselves</h2>
                         <p class="secondary-accent">We take pride in delivering measurable financial results. With years of expertise and trusted service, our firm has supported businesses of all sizes to stay compliant, efficient, and financially strong.</p>
                         <div class="d-flex flex-column flex-md-row aling-items-start align-items-md-center flex-gap-2">
-                            <a href="{{ route('users.aboutus') }}" class="btn btn-accent">
-                                <span class="btn-title">More About Us</span>
-                                <i class="fa-solid fa-arrow-right btn-icon"></i>
-                            </a>
+                            
 
-                            <div class="proven-result__reviewer-content">
-                                <div class="proven-result__reviewer-image-container">
-                                    <img src="{{ asset('assets/images/dummy-img-400x400.jpg') }}" alt="company intro reviewer" class="proven-result-avatar">
-                                    <img src="{{ asset('assets/images/dummy-img-400x400.jpg') }}" alt="company intro reviewer" class="proven-result-avatar">
-                                    <img src="{{ asset('assets/images/dummy-img-400x400.jpg') }}" alt="company intro reviewer" class="proven-result-avatar">
-                                </div>
-                                <h5 class="secondary-accent proven-result-avatar-title">Satisfied Clients</h5>
-                            </div>
+                            
                         </div>
                     </div>
                     <div class="proven-result__achievement-container">
@@ -134,104 +124,11 @@
                                         <h4>Michael Turner</h4>
                                         <h6>Senior Tax Consultant</h6>
                                     </div>
-                                    <div class="d-flex flex-row-align-items-center flex-gap-1">
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-instagram"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-facebook"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-twitter"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-youtube"></i>
-                                        </a>
-                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>
-                        <div class="col">
-                            <div class="team-container">
-                                <div class="image-container team-image">
-                                    <img src="{{ asset('assets/images/dummy-img-600x600.jpg') }}" alt="Team">
-                                </div>
-                                <div class="d-flex flex-column flex-gap-1">
-                                    <div class="d-flex flex-column flex-gap-0">
-                                        <h4>Sophia Bennett</h4>
-                                        <h6>Financial Strategist</h6>
-                                    </div>
-                                    <div class="d-flex flex-row-align-items-center flex-gap-1">
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-instagram"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-facebook"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-twitter"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-youtube"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="team-container">
-                                <div class="image-container team-image">
-                                    <img src="{{ asset('assets/images/dummy-img-600x600.jpg') }}" alt="Team">
-                                </div>
-                                <div class="d-flex flex-column flex-gap-1">
-                                    <div class="d-flex flex-column flex-gap-0">
-                                        <h4>David Collins</h4>
-                                        <h6>Certified Public Accountant (CPA)</h6>
-                                    </div>
-                                    <div class="d-flex flex-row-align-items-center flex-gap-1">
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-instagram"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-facebook"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-twitter"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-youtube"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="team-container">
-                                <div class="image-container team-image">
-                                    <img src="{{ asset('assets/images/dummy-img-600x600.jpg') }}" alt="Team">
-                                </div>
-                                <div class="d-flex flex-column flex-gap-1">
-                                    <div class="d-flex flex-column flex-gap-0">
-                                        <h4>Emily Parker</h4>
-                                        <h6>Payroll & Compliance Manager</h6>
-                                    </div>
-                                    <div class="d-flex flex-row-align-items-center flex-gap-1">
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-instagram"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-facebook"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-twitter"></i>
-                                        </a>
-                                        <a href="#" class="social-team-icon">
-                                            <i class="fa-brands fa-youtube"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </div>

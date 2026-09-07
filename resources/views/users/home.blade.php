@@ -27,13 +27,13 @@
                                 <div class="row row-cols-md-2 row-cols-1 grid-gap-1">
                                     <div class="col">
                                         <div class="banner-home__title-content">
-                                            <span class="sub-heading banner-home__sub-heading">Welcome to</span>
-                                            <h1 class="banner-home__title">{{ $banner->header }}</h1>
+                                            <span class="sub-heading banner-home__sub-heading">{{ $banner->header }}</span>
+                                            <h1 class="banner-home__title">{{ $banner->description }}</h1>
                                         </div>
                                     </div>
                                     <div class="col d-flex align-items-end">
                                         <div class="banner-home__description-content">
-                                            <p class="banner-home__description">{{ $banner->description }}</p>
+                                            <p class="banner-home__description"></p>
                                         </div>
                                     </div>
                                 </div>

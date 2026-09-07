@@ -36,19 +36,29 @@
                     </div>
                 </div>
             </div>
-            <div class="form-group">
-                <label for="health_safety">Health &amp; safety</label>
-                <textarea id="health_safety" name="health_safety" rows="4" class="form-control @error('health_safety') is-invalid @enderror">{{ old('health_safety', $about->health_safety) }}</textarea>
-                @error('health_safety')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label for="image">About image</label>
-                <div class="custom-file">
-                    <input type="file" id="image" name="image" class="custom-file-input" accept="image/jpeg,image/png,image/webp,image/avif" data-image-input="#about-preview">
-                    <label class="custom-file-label" for="image">Choose image</label>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="image">About image</label>
+                        <div class="custom-file">
+                            <input type="file" id="image" name="image" class="custom-file-input @error('image') is-invalid @enderror" accept="image/jpeg,image/png,image/webp,image/avif" data-image-input="#about-preview">
+                            <label class="custom-file-label" for="image">Choose image</label>
+                        </div>
+                        @error('image')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                        <img id="about-preview" src="{{ $about->image ? asset('storage/abouts/'.$about->image) : '' }}" alt="About preview" class="img-thumbnail mt-3 {{ $about->image ? '' : 'd-none' }}" style="max-width:280px;max-height:220px;object-fit:cover">
+                    </div>
                 </div>
-                @error('image')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
-                <img id="about-preview" src="{{ $about->image ? asset('storage/abouts/'.$about->image) : '' }}" alt="About preview" class="img-thumbnail mt-3 {{ $about->image ? '' : 'd-none' }}" style="max-width:280px;max-height:220px;object-fit:cover">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="image_2">About image 2</label>
+                        <div class="custom-file">
+                            <input type="file" id="image_2" name="image_2" class="custom-file-input @error('image_2') is-invalid @enderror" accept="image/jpeg,image/png,image/webp,image/avif" data-image-input="#about-preview-2">
+                            <label class="custom-file-label" for="image_2">Choose image</label>
+                        </div>
+                        @error('image_2')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                        <img id="about-preview-2" src="{{ $about->image_2 ? asset('storage/abouts/'.$about->image_2) : '' }}" alt="About preview 2" class="img-thumbnail mt-3 {{ $about->image_2 ? '' : 'd-none' }}" style="max-width:280px;max-height:220px;object-fit:cover">
+                    </div>
+                </div>
             </div>
         </div>
         <div class="card-footer text-right"><button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save about section</button></div>

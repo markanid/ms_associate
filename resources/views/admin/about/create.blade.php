@@ -75,15 +75,6 @@
                        @endif
                    </div>
                </div>
-               <div class="col-md-12">
-                   <div class="form-group">
-                       <label>Health & Safety<sup>*</sup></label>
-                       <textarea name="health_safety" id="health_safety" tabindex="6" class="form-control">{{ !empty($about->health_safety) ? $about->health_safety : '' }}</textarea>
-                       @if ($errors->has('health_safety'))
-                         <span class="text-danger">{{ $errors->first('health_safety') }}</span>
-                       @endif
-                   </div>
-               </div>
                <div class="col-md-3">
                    <div class="form-group">
                        <label for="customFile">Image</label>

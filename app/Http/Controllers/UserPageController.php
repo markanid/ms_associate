@@ -38,6 +38,11 @@ class UserPageController extends Controller
         return view('users.contact', ['contact' => Contact::query()->oldest('created_at')->first()]);
     }
 
+    public function privacyPolicy(): View
+    {
+        return view('users.privacy-policy');
+    }
+
     public function service(): View
     {
         return view('users.services', ['services' => Service::query()->oldest('created_at')->get()]);

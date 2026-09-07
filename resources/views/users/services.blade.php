@@ -16,50 +16,65 @@
             </div>
         </section>
 
-        <!-- Service Section -->
-        <section class="section">
+        
+
+        <section class="section services-main-page">
             <div class="hero-container">
-                <div class="service-section-container">
-                    <div class="service-section__heading service-list-heading animation-box anim-normal anim-delay-sm" data-animation="fade-right">
+                <div class="case-studies__inner-container">
+                    <div class="case-studies__heading-container">
                         <span class="sub-heading">Our Services</span>
                         <h2>Tailored Solutions that Meet your Specific Financial Needs.</h2>
                     </div>
-                    <div class="service-section__grid-layout">
-                    @foreach ($services as $service)
-                        <div class="service-section__content-layout service-card animation-box anim-slow anim-delay-md"
-                            data-animation="fade-left">
 
-                            <div class="service-card-header">
-                                <div class="service-image-container">
-                                    <img
-                                        src="{{ asset('storage/services/'.$service->image) }}"
-                                        alt="{{ $service->image_alt_tag }}"
-                                    >
+                    <div class="row row-cols-lg-3 row-cols-md-2 row--cols-1 grid-gap-2">
+                        @foreach ($services as $service)
+                        <div class="col">
+                            <div class="case-studies__layout">
+                                <div class="image-container case-studies-image">
+                                    <img src="{{ asset('storage/services/'.$service->image) }}" alt="{{ $service->image_alt_tag }}" width="600" height="400">
                                 </div>
 
-                                <h4 class="service-section__content-title">
-                                    {{ $service->name }}
-                                </h4>
-                            </div>
+                                
 
-                            <p class="service-description">
-                                {{ \Illuminate\Support\Str::limit(strip_tags($service->description), 100) }}
-                            </p>
-
-                            <a href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}"
+                                <h4><a href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}" class="case-studies__title-link">{{ $service->name }}</a></h4>
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->description), 100) }}</p>
+                                <a href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}"
                             class="service-section__cta-container service-card-link">
-                                <span>Learn More</span>
+                                <span>Read More</span>
                                 <i class="fa-solid fa-circle-chevron-right"></i>
                             </a>
-
+                            </div>
                         </div>
-                    @endforeach
+                        @endforeach
+                        
+                        
                     </div>
                 </div>
             </div>
-        </section>        
+        </section>      
     </main>
     <style>
+
+        /*
+        |--------------------------------------------------------------------------
+        | Service Main Images
+        |--------------------------------------------------------------------------
+        */
+
+        .services-main-page .case-studies-image {
+            width: 600px;
+            max-width: 100%;
+            aspect-ratio: 3 / 2;
+        }
+
+        .services-main-page .case-studies-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
 
         /*
         |--------------------------------------------------------------------------

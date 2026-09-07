@@ -26,6 +26,7 @@
             'users.aboutus' => $brand.' | About Us',
             'users.services' => $brand.' | Services',
             'users.contactus' => $brand.' | Contact Us',
+            'users.privacy-policy' => $brand.' | Privacy & Policy',
             default => $globalTitle,
         };
         $pageDescription = $globalDescription;
@@ -73,6 +74,46 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.webp') }}">
+    <style>
+        .services-nav-wrapper {
+            display: flex;
+            align-items: center;
+        }
+        
+        .services-link {
+            padding-right: 4px !important;
+        }
+        
+        .services-dropdown-toggle {
+            border: none;
+            outline: none;
+            background: transparent !important;
+            color: #009fe3;
+            padding: 0 4px;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        
+        .services-dropdown-toggle:hover,
+        .services-dropdown-toggle:focus,
+        .services-dropdown-toggle:active {
+            background: transparent !important;
+            color: #009fe3;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        
+        .services-dropdown-toggle i {
+            font-size: 11px;
+            transition: transform 0.2s ease;
+        }
+        
+        .services-dropdown-toggle[aria-expanded="true"] i {
+            transform: rotate(180deg);
+        }
+    </style>
 </head>
 <body>
     <!-- Header Section -->
@@ -100,16 +141,31 @@
                                     <a class="nav-link" href="{{ route('users.aboutus') }}">About Us</a>
                                 </li>
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('users.services') }}" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Services <i class="fa-solid fa-chevron-down"></i>
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        @foreach ($navigationServices as $service)
-                                            <li><a class="dropdown-item" href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}">{{ $service->name }}</a></li>
-                                        @endforeach
-                                        
-                                    </ul>
+                                    <div class="services-nav-wrapper">
+                                        <a class="nav-link services-link"
+                                           href="{{ route('users.services') }}">
+                                            Services
+                                        </a>
+                                
+                                        <button
+                                            type="button"
+                                            class="services-dropdown-toggle"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                
+                                        <ul class="dropdown-menu">
+                                            @foreach ($navigationServices as $service)
+                                                <li>
+                                                    <a class="dropdown-item"
+                                                       href="{{ route('users.servicedetails', ['slug' => $service->slug]) }}">
+                                                        {{ $service->name }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('users.contactus') }}">Contact Us</a>
@@ -228,7 +284,7 @@
                                 <li><a href="{{ route('users.aboutus') }}">About</a></li>
                                 <li><a href="{{ route('users.services') }}">Service</a></li>
                                 <li><a href="{{ route('users.contactus') }}">Contact</a></li>
-                                <li><a href="#">Privacy & Policy</a></li>
+                                <li><a href="{{ route('users.privacy-policy') }}">Privacy & Policy</a></li>
                             </ul>
                         </div>
                         <div class="card card__footer-newsletter">

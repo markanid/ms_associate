@@ -1204,7 +1204,7 @@ p{
     font-weight: 400;
     line-height: 1.6em;
     color: var(--text-color);
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 
 button, a, .btn{
@@ -1587,7 +1587,7 @@ button, a, .btn{
 ==========================*/
 
 .section{
-    padding: 120px 20px 120px 20px;
+    padding: 50px 20px 50px 20px;
 }
 
 /* =======================
@@ -1707,7 +1707,7 @@ button, a, .btn{
 }
 
 .card__single-service-cta{
-    background-image: url('../images/dummy-img-600x600.jpg');
+    background-image: url('../images/tax-consultation.webp');
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -2373,23 +2373,23 @@ button, a, .btn{
 }
 
 .banner-about{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/about-banner.webp');
 }
 
 .banner-service{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/service-banner.webp');
 }
 
 .banner-single-service{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/service-banner.webp');
 }
 
 .banner-pricing{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/service-banner.webp');
 }
 
 .banner-booking{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/contact-banner.web');
 }
 
 .banner-testimonials{
@@ -2413,7 +2413,7 @@ button, a, .btn{
 }
 
 .banner-contact{
-    background-image: url('../images/dummy-img-1920x900.jpg');
+    background-image: url('../images/contact-banner.webp');
 }
 
 .banner-notfound{

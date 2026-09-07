@@ -31,21 +31,28 @@ class AboutController extends Controller
             'our_journey' => ['required', 'string', 'max:5000'],
             'vision' => ['required', 'string', 'max:2000'],
             'mission' => ['required', 'string', 'max:2000'],
-            'health_safety' => ['nullable', 'string', 'max:2000'],
             'image' => ['nullable', File::image()->types(['jpg', 'jpeg', 'png', 'webp', 'avif'])->max(10 * 1024)],
+            'image_2' => ['nullable', File::image()->types(['jpg', 'jpeg', 'png', 'webp', 'avif'])->max(10 * 1024)],
         ]);
 
-        $oldImage = $about->image;
-        if ($request->hasFile('image')) {
-            $validated['image'] = $this->storeImage($request->file('image'), 'abouts');
-        } else {
-            unset($validated['image']);
+        $oldImages = [
+            'image' => $about->image,
+            'image_2' => $about->image_2,
+        ];
+        foreach (array_keys($oldImages) as $imageField) {
+            if ($request->hasFile($imageField)) {
+                $validated[$imageField] = $this->storeImage($request->file($imageField), 'abouts');
+            } else {
+                unset($validated[$imageField]);
+            }
         }
 
         $about->fill($validated)->save();
 
-        if ($request->hasFile('image')) {
-            $this->deleteImage($oldImage, 'abouts');
+        foreach ($oldImages as $imageField => $oldImage) {
+            if ($request->hasFile($imageField)) {
+                $this->deleteImage($oldImage, 'abouts');
+            }
         }
 
         return redirect()->route('admin.about.edit')->with('success', 'About section updated successfully.');
